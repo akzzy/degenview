@@ -7,6 +7,7 @@ use crate::format;
 use crate::i18n::tr;
 use crate::model::chart::template::TemplateId;
 use crate::model::drawings::style::DrawingStyle;
+use crate::model::drawings::template::DrawingTemplate;
 use crate::model::{Caps, Drawing, Geometry, Tool};
 use crate::store::drawing_template::DrawingTemplateStore;
 use crate::ui::chart::settings::style::{number_field, picker_row};
@@ -457,6 +458,10 @@ impl DrawingProperties {
 
     fn set_style(&mut self, style: DrawingStyle) {
         self.draft.set_style(style);
+    }
+
+    fn apply_template(&mut self, template: &DrawingTemplate) {
+        template.apply_to(&mut self.draft);
     }
 }
 

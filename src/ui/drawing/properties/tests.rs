@@ -331,15 +331,24 @@ fn a_saved_style_applies_to_the_draft_and_can_become_the_default() {
     let mut thick = dialog.style();
     thick.stroke.width = 9.0;
     dialog.set_style(thick);
+    dialog.draft.set_text("4H Bullish FVG");
     // Save as a template, as the prompt does.
     let id = store
-        .save("Thick zone", Tool::Rectangle, &dialog.style())
+        .save(
+            "Thick zone",
+            Tool::Rectangle,
+            &dialog.style(),
+            Some(dialog.draft().text()),
+        )
         .unwrap();
-    // Back to the built-in look, then apply the template to the draft.
+    // Back to the built-in look and blank text, then apply the template to the draft.
     dialog.set_style(Tool::Rectangle.default_style());
+    dialog.draft.set_text("");
     assert!(dialog.style().stroke.width != 9.0);
-    dialog.set_style(store.book().get(id).expect("saved").style);
+    let saved = store.book().get(id).expect("saved").clone();
+    dialog.apply_template(&saved);
     assert_eq!(dialog.style().stroke.width, 9.0);
+    assert_eq!(dialog.draft().text(), "4H Bullish FVG");
     // Making it the default changes what a new rectangle starts with, nothing already drawn.
     store.set_default(Tool::Rectangle, &dialog.style()).unwrap();
     assert_eq!(
