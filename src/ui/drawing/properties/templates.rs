@@ -144,9 +144,8 @@ impl DrawingProperties {
         for (id, name) in saved {
             match template_row(ui, &name) {
                 Some(RowAction::Apply) => {
-                    if let Some(template) = templates.book().get(id) {
-                        let style = template.style;
-                        self.set_style(style);
+                    if let Some(template) = templates.book().get(id).cloned() {
+                        self.apply_template(&template);
                         self.say(tr!("Applied “{name}”", name = name), false);
                     }
                     ui.close();
@@ -218,6 +217,7 @@ impl DrawingProperties {
     fn prompt_row(&mut self, ui: &mut Ui, templates: &mut DrawingTemplateStore) {
         let tool = self.tool;
         let style = self.style();
+        let text = self.draft.text().to_owned();
         let Some(prompt) = &mut self.prompt else {
             return;
         };
@@ -281,7 +281,7 @@ impl DrawingProperties {
                         .rename(id, &name)
                         .map(|()| tr!("Renamed to “{name}”", name = name.trim())),
                     None => templates
-                        .save(&name, tool, &style)
+                        .save(&name, tool, &style, Some(&text))
                         .map(|_| tr!("Saved “{name}”", name = name.trim())),
                 };
                 match result {

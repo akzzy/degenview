@@ -1,0 +1,15 @@
+[
+  {
+    "kind": "new",
+    "rank": 4,
+    "text": {
+      "en": "Drawing templates for shapes and lines now save and apply their text along with their style.",
+      "de": "Zeichenvorlagen für Formen und Linien speichern und übernehmen jetzt neben dem Stil auch ihren Text.",
+      "es": "Las plantillas de dibujo para formas y líneas ahora guardan y aplican su texto junto con su estilo.",
+      "hi": "आकृतियों और रेखाओं के लिए ड्रॉइंग टेम्पलेट अब अपनी शैली के साथ अपना टेक्स्ट भी सहेजते और लागू करते हैं।",
+      "pl": "Szablony rysunków dla kształtów i linii zapisują i stosują teraz także swój tekst wraz ze stylem.",
+      "ru": "Шаблоны графических инструментов для фигур и линий теперь сохраняют и применяют текст вместе со стилем.",
+      "zh": "形状和线条的绘图模板现在会连同样式一起保存和应用文本。"
+    }
+  }
+]

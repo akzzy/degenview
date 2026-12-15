@@ -489,8 +489,9 @@ heads, middle point, price labels and statistics, every field with a serde defau
 `sanitized()` on every write. `Tool::spec().caps` lists what a tool offers; the toolbar and the
 dialog read it, so a control a tool cannot honour is never shown.
 
-Templates (`model/drawings/template.rs`, `store/drawing_template.rs`) save a tool's style, never its
-coordinates, text or visibility, and apply to the same tool only. A tool's default style is kept in
+Templates (`model/drawings/template.rs`, `store/drawing_template.rs`) save a tool's style and, for
+shapes and lines that carry optional labels (`carries_template_text`), any non-blank text — never
+its coordinates or visibility, and apply to the same tool only. A tool's default style is kept in
 the `drawing.defaults` setting. They are separate from chart appearance templates and share only
 the naming rules. Like the chart templates, the store re-reads the table before every write and
 refuses to write over a row it cannot decode.
