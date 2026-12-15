@@ -28,6 +28,17 @@ const ROUTE_CHECK: Duration = Duration::from_secs(1);
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct Route(u64);
 
+impl Route {
+    #[cfg(test)]
+    pub fn current() -> Self {
+        Self(current::generation())
+    }
+
+    pub fn is_current(&self) -> bool {
+        self.0 == current::generation()
+    }
+}
+
 /// Bound TCP connect and TLS/WebSocket handshakes before entering the read loop. The connection
 /// goes through the proxy in force, unless it skips `host` (see `net::proxy`).
 pub fn connect(
@@ -53,7 +64,14 @@ pub fn dial(host: &str, port: u16) -> Result<(TcpStream, Route), String> {
 }
 
 pub fn configure(socket: &mut WebSocket<MaybeTlsStream<TcpStream>>) -> io::Result<()> {
-    set_read_timeout(socket, READ_TIMEOUT)?;
+    configure_timeout(socket, READ_TIMEOUT)
+}
+
+pub fn configure_timeout(
+    socket: &mut WebSocket<MaybeTlsStream<TcpStream>>,
+    timeout: Duration,
+) -> io::Result<()> {
+    set_read_timeout(socket, timeout)?;
     tcp(socket)?.set_write_timeout(Some(READ_TIMEOUT))
 }
 

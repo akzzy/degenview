@@ -48,6 +48,7 @@ fn supports_ticker_icon_lookup(source: DataSource) -> bool {
         | DataSource::Biquote
         | DataSource::CryptoCap
         | DataSource::Oanda
+        | DataSource::CTrader
         | DataSource::Tiingo => true,
         // A prediction market brings its own artwork, a formula trades no one asset, and a name of
         // the user's own is no ticker to look up, and must not be sent to an icon service.

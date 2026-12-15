@@ -6,6 +6,7 @@
 use crate::i18n::{tr, tr_c, tr_n};
 use degenview_market_core::exchange::{ExchangeMarket, Market};
 use degenview_market_core::liquidation::MinSize;
+use degenview_market_core::market::ctrader::CTraderEnvironment;
 use degenview_market_core::market::formula::{self, FormulaError};
 use degenview_market_core::market::oanda::OandaEnvironment;
 use degenview_market_core::market::quote::ExtendedSession;
@@ -100,6 +101,13 @@ pub fn oanda_environment(environment: OandaEnvironment) -> &'static str {
     match environment {
         OandaEnvironment::Live => tr_c!("Oanda environment", "Live"),
         OandaEnvironment::Practice => tr_c!("Oanda environment", "Practice"),
+    }
+}
+
+pub fn ctrader_environment(environment: CTraderEnvironment) -> &'static str {
+    match environment {
+        CTraderEnvironment::Live => tr_c!("cTrader environment", "Live"),
+        CTraderEnvironment::Demo => tr_c!("cTrader environment", "Demo"),
     }
 }
 
@@ -225,6 +233,15 @@ mod tests {
             exchange_market(ExchangeMarket::new(Exchange::Bybit, Market::Spot)),
             "Bybit spot"
         );
+    }
+
+    #[test]
+    fn the_ctrader_environments_are_named() {
+        assert_eq!(ctrader_environment(CTraderEnvironment::Live), "Live");
+        assert_eq!(ctrader_environment(CTraderEnvironment::Demo), "Demo");
+        with_locale(Locale::PSEUDO, || {
+            assert_ne!(ctrader_environment(CTraderEnvironment::Demo), "Demo");
+        });
     }
 
     #[test]

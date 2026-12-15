@@ -318,6 +318,7 @@ impl Chart {
             | DataSource::Yahoo
             | DataSource::Oanda
             | DataSource::Tiingo
+            | DataSource::CTrader
             | DataSource::Biquote
             | DataSource::Vci
             | DataSource::CryptoCap

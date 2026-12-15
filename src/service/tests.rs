@@ -5,9 +5,9 @@ use crate::service::{
     candle_stream_listings, fetch_candles, pages_back, streams_candles, supports_trending, trending,
 };
 use DataSource::{
-    Alpaca, Binance, Bitget, Bitstamp, Bitvavo, Bybit, CoinGecko, CoinMarketCap, Coinbase, Custom,
-    DexScreener, Formula, Gate, Hyperliquid, Kalshi, Kraken, KuCoin, Mexc, Oanda, Okx, Polymarket,
-    Tiingo, Vci, Yahoo,
+    Alpaca, Binance, Bitget, Bitstamp, Bitvavo, Bybit, CTrader, CoinGecko, CoinMarketCap, Coinbase,
+    Custom, DexScreener, Formula, Gate, Hyperliquid, Kalshi, Kraken, KuCoin, Mexc, Oanda, Okx,
+    Polymarket, Tiingo, Vci, Yahoo,
 };
 use degenview_market::error::ErrorKind;
 use degenview_market::venue::candles::CandleRequest;
@@ -63,6 +63,7 @@ fn older_candles_can_be_had_where_they_could_when_the_sources_were_listed_by_han
         Yahoo,
         Oanda,
         Tiingo,
+        CTrader,
         Vci,
         // As far back as its legs go.
         Formula,

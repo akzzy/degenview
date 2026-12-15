@@ -139,6 +139,21 @@ fn open_sockets(
     base: Timeframe,
     wiring: &Arc<hub::Wiring>,
 ) -> bool {
+    if let Some(runner) = stream.custom_feed(listing, symbols, base) {
+        wiring.expect(1);
+        let sink = Arc::new(wiring.session(None));
+        std::thread::spawn(move || {
+            sink.session_up();
+            let deliver_sink = Arc::clone(&sink);
+            runner(
+                sink.stopped(),
+                Box::new(move |symbol, kline| {
+                    deliver_sink.deliver(vec![(symbol, kline)]);
+                }),
+            );
+        });
+        return true;
+    }
     let Some(CandleSockets {
         sessions,
         markets,

@@ -358,6 +358,22 @@ const OANDA: [Timeframe; 19] = [
 /// 17:00 New York.
 const TIINGO: [Timeframe; 1] = [minutes(30)];
 
+/// cTrader's trendbar periods that align on `Grid::Forex`: 1, 2, 3, 4, 5, 10, 15, 30 minutes,
+/// 1 hour and 1 day. Its `H4`, `H12`, `W1` and `MN1` are folded on `Grid::Forex` from `1h` and
+/// `1D` so 4h/12h/weeks/months follow the 17:00 New York rollover consistently across brokers.
+const CTRADER: [Timeframe; 10] = [
+    minutes(1),
+    minutes(2),
+    minutes(3),
+    minutes(4),
+    minutes(5),
+    minutes(10),
+    minutes(15),
+    minutes(30),
+    hours(1),
+    Timeframe::DAY_1,
+];
+
 /// biquote's `interval`s. Its bars are cut on the UTC clock; longer lengths fold from days, and it
 /// keeps only a few hundred bars of each.
 const BIQUOTE: [Timeframe; 7] = [
@@ -409,6 +425,7 @@ impl DataSource {
             Self::Vci => &VCI,
             Self::Oanda => &OANDA,
             Self::Tiingo => &TIINGO,
+            Self::CTrader => &CTRADER,
             Self::Biquote => &BIQUOTE,
             Self::DexScreener => &GECKOTERMINAL,
             Self::CoinGecko
@@ -653,6 +670,7 @@ impl DataSource {
             | Self::Yahoo
             | Self::Oanda
             | Self::Tiingo
+            | Self::CTrader
             | Self::Biquote
             | Self::Vci
             | Self::CryptoCap
@@ -671,7 +689,7 @@ impl DataSource {
         match self {
             Self::Alpaca | Self::Yahoo => Grid::UsEquities,
             Self::Vci => Grid::Zoned(&crate::market::bucket::VIETNAM_ZONE),
-            Self::Tiingo => Grid::Forex,
+            Self::Tiingo | Self::CTrader => Grid::Forex,
             _ => Grid::Utc,
         }
     }
@@ -795,12 +813,16 @@ impl DataSource {
                 leg.source.counts_down_bars() && !leg.source.counts_down_only_while_said_open()
             });
         }
-        self.counts_down_bars() || self.contract(symbol).is_some()
+        self.counts_down_bars() || self.contract(symbol).is_some() || self == Self::CTrader
     }
 
     /// Whether the market `symbol` names trades at `t_ms`, where its hours are known: a Yahoo
-    /// future or currency pair's. Any other market is taken to, as a source's candles say.
+    /// future or currency pair's, or cTrader's forex trading day. Any other market is taken to,
+    /// as a source's candles say.
     pub fn trades_at(self, symbol: &str, t_ms: i64) -> bool {
+        if self == Self::CTrader {
+            return Grid::Forex.trades_at(t_ms);
+        }
         self.contract(symbol)
             .is_none_or(|contract| contract.trades_at(t_ms))
     }
@@ -847,6 +869,7 @@ impl DataSource {
             | Self::Vci
             | Self::Oanda
             | Self::Tiingo
+            | Self::CTrader
             | Self::Biquote
             | Self::DexScreener => self.plan(timeframe).is_some(),
             Self::CoinGecko => samples::chart_days(timeframe, 1).is_some(),

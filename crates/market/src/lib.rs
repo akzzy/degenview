@@ -20,6 +20,7 @@ pub mod cmc;
 mod coinbase;
 mod coingecko;
 mod crypto_cap;
+pub mod ctrader;
 mod custom;
 mod dexscreener;
 pub mod error;

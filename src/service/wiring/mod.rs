@@ -13,6 +13,7 @@ pub mod archive;
 mod cache;
 mod clock;
 mod credentials;
+mod ctrader;
 mod diagnostics;
 mod http;
 mod legs;
@@ -29,6 +30,7 @@ fn context() -> MarketContext {
         http: Arc::new(http::NetHttp),
         clock: Arc::new(clock::SystemClock),
         credentials: Arc::new(credentials::KeychainCredentials::app()),
+        ctrader: ctrader::WiredCTraderPort::shared(),
         cache: Arc::new(cache::SharedLookups),
         archive: archive_file.clone(),
         ledger: archive_file,
